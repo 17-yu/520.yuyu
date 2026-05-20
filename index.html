@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我和渝渝在一起109天</title>
+    <style>
+        :root {
+            --pink-light: #fff0f3;
+            --pink: #ffb3c1;
+            --pink-mid: #ff8fa3;
+            --pink-deep: #ff6b8a;
+            --rose: #e7546e;
+            --white: #ffffff;
+            --text-dark: #5c3d4a;
+            --text-medium: #7d5a6b;
+            --card-shadow: 0 8px 32px rgba(231, 84, 110, 0.12);
+            --card-shadow-hover: 0 16px 40px rgba(231, 84, 110, 0.22);
+            --radius-lg: 24px;
+            --radius-md: 16px;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(160deg, #fce4ec 0%, #fff0f3 15%, #fdf2f7 30%, #fff5f6 45%, #fef0f3 60%, #fce8ef 75%, #fff2f4 90%, #fce4ec 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            color: var(--text-dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+            position: relative;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        .floating-hearts {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 0; overflow: hidden;
+        }
+        .floating-heart {
+            position: absolute; top: -60px; font-size: 22px;
+            animation: fallDown linear infinite; opacity: 0.55; filter: blur(0.5px);
+            will-change: transform;
+        }
+        @keyframes fallDown {
+            0% { transform: translateY(-60px) rotate(0deg) translateX(0px); opacity: 0.65; }
+            10% { opacity: 0.5; }
+            50% { transform: translateY(50vh) rotate(180deg) translateX(40px); opacity: 0.35; }
+            80% { transform: translateY(85vh) rotate(300deg) translateX(-30px); opacity: 0.2; }
+            100% { transform: translateY(105vh) rotate(360deg) translateX(15px); opacity: 0; }
+        }
+        .main-container {
+            position: relative; z-index: 1; max-width: 780px;
+            margin: 0 auto; padding: 30px 20px 60px;
+        }
+        .header { text-align: center; padding: 40px 24px 30px; }
+        .header-badge {
+            display: inline-block; background: linear-gradient(135deg, #ff6b8a, #ff8fa3);
+            color: #fff; font-size: 0.85rem; font-weight: 600; letter-spacing: 3px;
+            padding: 8px 20px; border-radius: 50px; margin-bottom: 22px;
+            box-shadow: 0 4px 18px rgba(255,107,138,0.35);
+            animation: pulseBadge 2.5s ease-in-out infinite;
+        }
+        @keyframes pulseBadge {
+            0%, 100% { box-shadow: 0 4px 18px rgba(255,107,138,0.35); }
+            50% { box-shadow: 0 6px 28px rgba(255,107,138,0.6); }
+        }
+        .header-title {
+            font-size: 2.1rem; font-weight: 700;
+            background: linear-gradient(135deg, #e7546e, #ff6b8a, #d44c6a);
+            background-clip: text; -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent; background-size: 200% 200%;
+            animation: gradientShift 4s ease-in-out infinite;
+            letter-spacing: 2px; line-height: 1.3; margin-bottom: 8px;
+        }
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        .header-subtitle {
+            font-size: 1rem; color: var(--text-medium); letter-spacing: 1.5px; margin-top: 4px;
+        }
+        .header-heart-icon {
+            display: inline-block; font-size: 2.4rem;
+            animation: heartbeat 1.2s ease-in-out infinite; margin: 0 6px; vertical-align: middle;
+        }
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            15% { transform: scale(1.25); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.18); }
+            60% { transform: scale(1); }
+        }
+        .header-divider {
+            width: 60px; height: 3px;
+            background: linear-gradient(90deg, transparent, #ff8fa3, transparent);
+            margin: 20px auto 0; border-radius: 2px;
+        }
+        .cards-container {
+            display: flex; flex-direction: column; gap: 22px; padding: 10px 0;
+        }
+        .card {
+            display: flex; align-items: stretch;
+            background: rgba(255,255,255,0.75); backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px); border-radius: var(--radius-lg);
+            overflow: hidden; box-shadow: var(--card-shadow);
+            border: 1.5px solid rgba(255,179,193,0.3);
+            transition: all 0.4s cubic-bezier(0.25,0.8,0.25,1.2);
+            position: relative; min-height: 180px;
+        }
+        .card:hover {
+            box-shadow: var(--card-shadow-hover); transform: translateY(-3px);
+            border-color: rgba(255,143,163,0.55);
+        }
+        .card::after {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(135deg, rgba(255,240,243,0.25) 0%, transparent 50%, rgba(255,235,240,0.2) 100%);
+            pointer-events: none; border-radius: var(--radius-lg);
+        }
+        .card:nth-child(odd) { flex-direction: row; }
+        .card:nth-child(even) { flex-direction: row-reverse; }
+        .card-image-area {
+            flex: 0 0 42%; max-width: 42%; position: relative; overflow: hidden;
+            background: linear-gradient(135deg, #ffe0e6, #ffd1dc, #fce4ec);
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; min-height: 200px;
+        }
+        .card-image-area img {
+            width: 100%; height: 100%; object-fit: cover; display: block;
+            transition: transform 0.5s ease;
+        }
+        .card:hover .card-image-area img { transform: scale(1.06); }
+        .card-image-number {
+            position: absolute; bottom: 10px; right: 14px;
+            background: rgba(255,255,255,0.85); color: var(--pink-deep);
+            font-size: 0.75rem; font-weight: 700; padding: 4px 10px;
+            border-radius: 20px; letter-spacing: 1px; z-index: 2;
+            backdrop-filter: blur(4px); border: 1px solid rgba(255,143,163,0.3);
+        }
+        .card-text-area {
+            flex: 1; padding: 24px 22px; display: flex;
+            flex-direction: column; justify-content: center; position: relative; z-index: 1;
+        }
+        .card-number-tag {
+            display: inline-block; font-size: 0.7rem; font-weight: 600;
+            letter-spacing: 2px; color: var(--pink-mid); margin-bottom: 10px;
+        }
+        .card-text-area p {
+            font-size: 0.98rem; line-height: 1.8; color: var(--text-dark);
+            letter-spacing: 0.4px; margin: 0;
+        }
+        /* 留言区 */
+        .message-section {
+            margin-top: 40px; background: rgba(255,255,255,0.75);
+            backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+            border-radius: var(--radius-lg); padding: 30px 24px;
+            box-shadow: var(--card-shadow); border: 1.5px solid rgba(255,179,193,0.3);
+            text-align: center;
+        }
+        .message-section h3 {
+            font-size: 1.3rem; color: var(--rose); margin-bottom: 12px;
+            font-weight: 700; letter-spacing: 2px;
+        }
+        .message-section p.hint {
+            font-size: 0.85rem; color: var(--text-medium); margin-bottom: 20px;
+        }
+        .message-input-group {
+            display: flex; flex-direction: column; gap: 12px;
+            max-width: 460px; margin: 0 auto 20px;
+        }
+        .message-input-group input,
+        .message-input-group textarea {
+            width: 100%; padding: 12px 16px;
+            border: 1.5px solid rgba(255,143,163,0.4); border-radius: 12px;
+            background: rgba(255,255,255,0.7); font-size: 0.9rem;
+            color: var(--text-dark); outline: none; transition: border 0.3s;
+            font-family: inherit;
+        }
+        .message-input-group input:focus,
+        .message-input-group textarea:focus { border-color: #ff6b8a; }
+        .message-input-group textarea { min-height: 100px; resize: vertical; }
+        .submit-btn {
+            background: linear-gradient(135deg, #ff6b8a, #ff8fa3);
+            border: none; color: white; font-weight: 600; letter-spacing: 2px;
+            padding: 12px 32px; border-radius: 30px; cursor: pointer;
+            font-size: 1rem; transition: all 0.3s;
+            box-shadow: 0 6px 18px rgba(255,107,138,0.3);
+        }
+        .submit-btn:hover {
+            transform: translateY(-2px); box-shadow: 0 8px 22px rgba(255,107,138,0.45);
+        }
+        .messages-display {
+            margin-top: 28px; text-align: left; max-width: 460px;
+            margin-left: auto; margin-right: auto;
+        }
+        .message-item {
+            background: rgba(255,240,243,0.6); border-radius: 12px;
+            padding: 14px 18px; margin-bottom: 12px;
+            border-left: 4px solid #ff8fa3; animation: fadeIn 0.4s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .message-item .msg-name {
+            font-weight: 700; color: var(--rose); font-size: 0.9rem; margin-bottom: 4px;
+        }
+        .message-item .msg-content {
+            font-size: 0.9rem; color: var(--text-dark); line-height: 1.6;
+        }
+        /* 音乐按钮 */
+        .music-toggle {
+            position: fixed; bottom: 24px; right: 24px; z-index: 999;
+            width: 50px; height: 50px; border-radius: 50%;
+            background: rgba(255,255,255,0.8); backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1.5px solid rgba(255,143,163,0.5);
+            box-shadow: 0 4px 16px rgba(231,84,110,0.2);
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; font-size: 1.6rem; transition: all 0.3s ease;
+            color: #ff6b8a; user-select: none;
+        }
+        .music-toggle.playing {
+            background: rgba(255,107,138,0.85); color: white;
+            border-color: #ff6b8a; box-shadow: 0 4px 20px rgba(255,107,138,0.4);
+            animation: musicPulse 2s ease-in-out infinite;
+        }
+        @keyframes musicPulse {
+            0%, 100% { box-shadow: 0 4px 20px rgba(255,107,138,0.4); }
+            50% { box-shadow: 0 4px 28px rgba(255,107,138,0.7); }
+        }
+        .footer { text-align: center; padding: 36px 20px 20px; }
+        .footer-heart-row {
+            font-size: 1.6rem; letter-spacing: 8px; margin-bottom: 14px;
+            animation: heartbeat 1.8s ease-in-out infinite; display: inline-block;
+        }
+        .footer-text {
+            font-size: 1.05rem; color: var(--text-medium);
+            letter-spacing: 1.5px; font-weight: 500;
+        }
+        .footer-date {
+            font-size: 0.85rem; color: var(--pink-mid);
+            letter-spacing: 2px; margin-top: 8px;
+        }
+        .footer-signature {
+            margin-top: 16px; font-size: 1rem; color: var(--rose);
+            font-weight: 600; letter-spacing: 2px;
+        }
+        @media (max-width: 768px) {
+            .header-title { font-size: 1.5rem; }
+            .card:nth-child(odd),
+            .card:nth-child(even) { flex-direction: column; }
+            .card-image-area {
+                flex: 0 0 auto; max-width: 100%; width: 100%;
+                min-height: 180px; max-height: 260px;
+            }
+            .card-text-area { padding: 18px 16px; }
+            .cards-container { gap: 16px; }
+            .message-section { padding: 24px 16px; }
+            .music-toggle { bottom: 18px; right: 18px; width: 44px; height: 44px; font-size: 1.4rem; }
+        }
+    </style>
+</head>
+<body>
+    <!--
+    ⚠️ 背景音乐说明：
+    请将下面的 src 替换为你自己下载的「悬溺 (0.8X)」mp3 文件路径。
+    如果手机播放，可以把 mp3 文件和这个 html 放在同一个文件夹，
+    然后改成 src="悬溺08x.mp3" 即可。
+    -->
+    <audio id="bgm" src="爱与她/冰心 - 海海海.mp3" loop preload="auto"></audio>
+
+    <div class="floating-hearts" id="floatingHearts"></div>
+    <div class="main-container">
+        <header class="header">
+            <div class="header-badge">💌 5 2 0</div>
+            <h1 class="header-title">
+                我和渝渝在一起已经109天啦
+            </h1>
+            <p class="header-subtitle">✦ 2026年2月1日 — 2026年5月20日 ✦</p>
+            <div class="header-divider"></div>
+        </header>
+
+        <!-- 17组图文卡片（请替换每一组的图片路径和文字） -->
+        <div class="cards-container">
+            <!-- 第 1 组 -->
+            <div class="card">
+                <div class="card-image-area">
+                    <img src="爱与她/1.jpg" alt="我们的回忆1">
+                    <span class="card-image-number">01 / 17</span>
+                </div>
+                <div class="card-text-area"><span class="card-number-tag">✦ 第 1 篇</span><p>【亲爱的渝，这是我第一次很生气的时候，也是第一次原谅你的时候，我在想如果是别人我还会原谅吗，应该是要结交咯~可我原谅你了，是不是那个时候你对我已经很特别了，我不想和你分开（委屈）】</p></div>
+            </div>
+            <!-- 第 2 组 -->
+            <div class="card">
+                <div class="card-image-area">
+                    <img src="爱与她/2.jpg" alt="我们的回忆2">
+                    <span class="card-image-number">02 / 17</span>
+                </div>
+                <div class="card-text-area"><span class="card-number-tag">✦ 第 2 篇</span><p>【亲爱的渝，我好开心！好开心!!好开心!!!我被你表白了，其实那个时候对你已经有不一样的情感啦，碍于保护我自己而已，我没有同意，但结果是好的，我们还是很好的朋友啦~】</p></div>
+            </div>
+            <!-- 第 3 组 -->
+            <div class="card">
+                <div class="card-image-area">
+                    <img src="爱与她/3.jpg" alt="我们的回忆3">
+                    <span class="card-image-number">03 / 17</span>
+                </div>
+                <div class="card-text-area"><span class="card-number-tag">✦ 第 3 篇</span><p>【亲爱的渝，我们又和好啦，这是一次新的认识，因为某个人，但我想告诉你，谁在我身边都不会影响我很爱你，你是特别的，你记住！！！】</p></div>
+            </div>
+            <!-- 第 4 组 -->
+            <div class="card">
+                <div class="card-image-area">
+                    <img src="爱与她/4.jpg" alt="我们的回忆4">
+                    <span class="card-image-number">04 / 17</span>
+                </div>
+                <div class="card-text-area"><span class="card-number-tag">✦ 第 4 篇</span><p>【亲爱的渝，你真的很厉害哦，元旦是你正式戒烟的日子，你很自律，那段时间你也很难熬，甚至想自杀，但我不想放弃你，我想陪你改，压力大吸烟我理解，但是缓解压力可不只有烟哦~你还有我!!】</p></div>
+            </div>
+            <!-- 第 5 组 -->
+            <div class="card">
+                <div class="card-image-area">
+                    <img src="爱与她/5.jpg" alt="我们的回忆5">
+                    <span class="card-image-number">05 / 17</span>
+                </div>
+                <div class="card-text-area"><span class="card-number-tag">✦ 第 5 篇</span><p>【亲爱的渝，那是2026年2月1日，我可紧张了,但我绝对不是精心挑选的日子，气氛恰到好处嘛，就...所以我想再问你一遍，要不要和我谈一辈子呀！】</p></div>
+            </div>
+            <!-- 第 6 组 -->
+            <div class="card">
+                <div class="card-image-area">
+                    <img src="爱与她/6.jpg" alt="我们的回忆6">
+                    <span class="card-image-number">06 / 17</span>
+                </div>
+                <div class="card-text-area"><span class="card-number-tag">✦ 第 6 篇</span><p>【亲爱的渝，我们又和好了，这次因为你那该死的前身，但是也不能揪着不放嘛，我还不想离开你，你的改正做法至少我很满意！让我知道你是真的有在在意我（哭），以后也要这么在意我！！】</p></div>
+            </div>
+            <!-- 第 7 组 -->
+            <div class="card">
+                <div class="card-image-area">
+                    <img src="爱与她/7.jpg" alt="我们的回忆7">
+                    <span class="card-image-number">07 / 17</span>
+                </div>
+                <div class="card-text-area"><span class="card-number-tag">✦ 第 7 篇</span><p>【亲爱的渝，你记得吗？我以为我们差点就结束了，命悬一线，但你求了我好久，你哭着道歉，是人都要心软一下的嘛，还有晚上我在公园，你跟我说了好多，那是我第一次很肯定地想和你有未来，想跟你一直在一起，我感受到你诚挚的心】</p></div>
+            </div>
+            <!-- 第 8 组 -->
+            <div class="card">
+                <div class="card-image-area">
+                    <img src="爱与她/8.jpg" alt="我们的回忆8">
+                    <span class="card-image-number">08 / 17</span>
+                </div>
+                <div class="card-text-area"><span class="card-number-tag">✦ 第 8 篇</span><p>【亲爱的渝，这是我们第一次物理意义上离得好近，也是我们的第一次见面，我们一开始都好腼腆~,你不看我，我不看你的，你走在前面的时候，你在想什么呢？我不知道，我只知道你在我身边，我好安心，真的！】</p></div>
+            </div>
+            <!-- 第 9 组 -->
+            <div class="card">
+                <div class="card-image-area">
+                    <img src="爱与她/9.jpg" alt="我们的回忆9">
+                    <span class="card-image-number">09 / 17</span>
+                </div>
+                <div class="card-text-area"><span class="card-number-tag">✦ 第 9 篇</span><p>【亲爱的渝，亲亲的时候不好意思拍照，但被你截到了这一幕，在光遇里亲亲（害羞），属于游戏照进现实啦，你给我多涂唇膏，多喝水，你嘴巴老干了，嘴巴软软的不好吗？别等着我给你涂，给你喂噢！】</p></div>
+            </div>
+            <!-- 第 10 组 -->
+            <div class="card">
+                <div class="card-image-area">
+                    <img src="爱与她/10.jpg" alt="我们的回忆10">
+                    <span class="card-image-number">10 / 17</span>
+                </div>
+                <div class="card-text-area"><span class="card-number-tag">✦ 第 10 篇</span><p>【亲爱的渝，我们都没有现实的合照！！照片是记忆的载体，青春一去不来，我很喜欢拍照，我每次出去都会拍好多好多照片，你和我多拍一点吧，我想和你有很多很多回忆！！】</p></div>
+            </div>
+            <!-- 第 11 组 -->
+            <div class="card">
+                <div class="card-image-area">
+                    <img src="爱与她/11.jpg" alt="我们的回忆11">
+                    <span class="card-image-number">11 / 17</span>
+                </div>
+                <div class="card-text-area"><span class="card-number-tag">✦ 第 11 篇</span><p>【亲爱的渝，既是游戏的陪伴，也是现实的陪伴，我好喜欢你抱着我，喜欢你抱着我睡觉，我晚上睡得很踏实，但是说实话，两天半的时间我一点也舍不得睡觉，睡完起来，我们就要分离了，好难过..】</p></div>
+            </div>
+            <!-- 第 12 组 -->
+            <div class="card">
+                <div class="card-image-area">
+                    <img src="爱与她/12.jpg" alt="我们的回忆12">
+                    <span class="card-image-number">12 / 17</span>
+                </div>
+                <div class="card-text-area"><span class="card-number-tag">✦ 第 12 篇</span><p>【亲爱的渝，在我不知道的时候，原来你一直在偷偷记录我，感谢o，下次也要一直记录我，不管美丑，我不会骂你，但实在丑的我会让你删的，想我就看看照片，晓得不呀~?】</p></div>
+            </div>
+            <!-- 第 13 组 -->
+            <div class="card">
+                <div class="card-image-area">
+                    <img src="爱与她/13.jpg" alt="我们的回忆13">
+                    <span class="card-image-number">13 / 17</span>
+                </div>
+                <div class="card-text-area"><span class="card-number-tag">✦ 第 13 篇</span><p>【亲爱的渝，我知道你不喜欢拍照，可我们见面的机会不多，我想尽可能留下些回忆，这张是唯一有你脸的，我感觉好萌好呆，虽然你在我心里第二帅，那也不能放肆！！我说的作息，饮食，情绪控制好，渝渝绝对帅一倍，申明：自信一点！】</p></div>
+            </div>
+            <!-- 第 14 组 -->
+            <div class="card">
+                <div class="card-image-area">
+                    <img src="爱与她/14.jpg" alt="我们的回忆14">
+                    <span class="card-image-number">14 / 17</span>
+                </div>
+                <div class="card-text-area"><span class="card-number-tag">✦ 第 14 篇</span><p>【亲爱的渝，这是我们最亲密的一张，你拿着我手机，我按下闪光灯，你按下快门，从此，你属于我，我属于你，就算再累，彼此也要陪伴着，相爱着，知不知道！！！】</p></div>
+            </div>
+            <!-- 第 15 组 -->
+            <div class="card">
+                <div class="card-image-area">
+                    <img src="爱与她/15.jpg" alt="我们的回忆15">
+                    <span class="card-image-number">15 / 17</span>
+                </div>
+                <div class="card-text-area"><span class="card-number-tag">✦ 第 15 篇</span><p>【亲爱的渝，我画了渝，你的小表情怪可爱的，有质疑我，也有宠爱我，嘻嘻~虽然画的一般吧，但是我画的，你就喜欢，我知道，因为你很喜欢我！还有啊，我们的日记什么时候能记录完呢?短短的两天居然写了那么多】</p></div>
+            </div>
+            <!-- 第 16 组 -->
+            <div class="card">
+                <div class="card-image-area">
+                    <img src="爱与她/17.jpg" alt="我们的回忆16">
+                    <span class="card-image-number">16 / 17</span>
+                </div>
+                <div class="card-text-area"><span class="card-number-tag">✦ 第 16 篇</span><p>【亲爱的渝，这是我第一次送你礼物，时间太久，我不太记得了，你好像说这是第一次有人送你礼物？但是在那之后我就决定多些诚意，认真准备送你小礼物和大礼物，送给你的是名为时间的礼物，看得出来，你很喜欢很珍贵我送你的每一样东西，就算是垃圾也不丢，谢谢！】</p></div>
+            </div>
+            <!-- 第 17 组 -->
+            <div class="card">
+                <div class="card-image-area">
+                    <img src="爱与她/16.jpg" alt="我们的回忆17">
+                    <span class="card-image-number">17 / 17</span>
+                </div>
+                <div class="card-text-area"><span class="card-number-tag">✦ 第 17 篇</span><p>【亲爱的渝，到最后一张啦，虽然这次的520我不在你身边，但是我一直在你身边，我不祝你520快乐，因为我希望你每天快乐！我很爱你！渝！】</p></div>
+            </div>
+        </div>
+
+        <!-- 留言区域 -->
+        <div class="message-section">
+            <h3>💬 给婷婷留下悄悄话</h3>
+            <p class="hint">写下你想说的话，然后点击“发送”，留言会显示在下面哦～</p>
+            <div class="message-input-group">
+                <input type="text" id="nameInput" placeholder="你的名字（比如：爱你的宝宝）" maxlength="20">
+                <textarea id="msgInput" placeholder="在这里写下你想对婷婷说的话...记得给我看看" maxlength="300"></textarea>
+            </div>
+            <button class="submit-btn" id="submitMsg">💗 发 送</button>
+            <div class="messages-display" id="messagesContainer"></div>
+        </div>
+
+        <footer class="footer">
+            <div class="footer-heart-row">💗 💖 💗</div>
+            <p class="footer-text">在一起的 109 天，每一天都值得纪念</p>
+            <p class="footer-date">2026.02.01 — 2026.05.20</p>
+            <p class="footer-signature">✨ 爱你的 婷婷 ✨</p>
+        </footer>
+    </div>
+
+    <div class="music-toggle" id="musicToggle">🎵</div>
+
+    <script>
+        (function() {
+            const container = document.getElementById('floatingHearts');
+            const heartEmojis = ['💕','💖','💗','💝','💘','🌸','🩷','✨','💓','🫧','💐','🌷'];
+            for (let i=0; i<16; i++) {
+                const heart = document.createElement('span');
+                heart.classList.add('floating-heart');
+                heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+                heart.style.left = Math.random() * 94 + '%';
+                heart.style.fontSize = (14 + Math.random() * 22) + 'px';
+                heart.style.animationDuration = (8 + Math.random() * 14) + 's';
+                heart.style.animationDelay = Math.random() * 15 + 's';
+                heart.style.opacity = (0.3 + Math.random() * 0.4);
+                container.appendChild(heart);
+            }
+        })();
+
+        document.getElementById('submitMsg').addEventListener('click', function() {
+            const name = document.getElementById('nameInput').value.trim();
+            const msg = document.getElementById('msgInput').value.trim();
+            if (!msg) { alert('请至少写点什么吧～ 💌'); return; }
+            const displayName = name || '匿名小可爱';
+            const msgDiv = document.createElement('div');
+            msgDiv.className = 'message-item';
+            msgDiv.innerHTML = `<div class="msg-name">💖 ${escapeHtml(displayName)} 说：</div><div class="msg-content">${escapeHtml(msg)}</div>`;
+            document.getElementById('messagesContainer').prepend(msgDiv);
+            document.getElementById('nameInput').value = '';
+            document.getElementById('msgInput').value = '';
+        });
+
+        function escapeHtml(text) {
+            return text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;');
+        }
+
+        // 音乐控制
+        (function() {
+            const bgm = document.getElementById('bgm');
+            const toggleBtn = document.getElementById('musicToggle');
+            let isPlaying = false;
+
+            bgm.play().then(() => {
+                isPlaying = true;
+                toggleBtn.classList.add('playing');
+                toggleBtn.textContent = '🎶';
+            }).catch(() => {
+                isPlaying = false;
+                toggleBtn.classList.remove('playing');
+                toggleBtn.textContent = '🎵';
+            });
+
+            toggleBtn.addEventListener('click', () => {
+                if (isPlaying) {
+                    bgm.pause();
+                    isPlaying = false;
+                    toggleBtn.classList.remove('playing');
+                    toggleBtn.textContent = '🎵';
+                } else {
+                    bgm.play().then(() => {
+                        isPlaying = true;
+                        toggleBtn.classList.add('playing');
+                        toggleBtn.textContent = '🎶';
+                    }).catch(() => {
+                        alert('音乐播放失败，请确认 mp3 文件路径正确～');
+                    });
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
